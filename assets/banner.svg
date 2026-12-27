@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="HELM">
+<title>HELM — Real-time maritime fleet command simulator</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0a0e1a"/><stop offset="1" stop-color="#121a30"/>
+</linearGradient>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+<path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+</pattern>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#2dbeff" stop-opacity=".32"/><stop offset="1" stop-color="#2dbeff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<rect width="1280" height="640" fill="url(#grid)"/>
+<circle cx="1170" cy="80" r="360" fill="url(#glow)"/>
+<circle cx="1170" cy="80" r="230" fill="none" stroke="#2dbeff" stroke-opacity=".35" stroke-width="2"/>
+<polyline points="760,470 890,380 1020,430 1180,280" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="8 7"/>
+<ellipse cx="790" cy="407" rx="70" ry="52" fill="none" stroke="#2dbeff" stroke-opacity=".35" stroke-width="2"/>
+<polygon points="745,418 835,418 818,438 762,438" fill="#2dbeff"/>
+<rect x="782" y="372" width="22" height="44" fill="#ebf5ff"/>
+<line x1="790" y1="372" x2="790" y2="348" stroke="#ffffff" stroke-width="3"/>
+<ellipse cx="920" cy="267" rx="70" ry="52" fill="none" stroke="#2dbeff" stroke-opacity=".35" stroke-width="2"/>
+<polygon points="875,278 965,278 948,298 892,298" fill="#2dbeff"/>
+<rect x="912" y="232" width="22" height="44" fill="#ebf5ff"/>
+<line x1="920" y1="232" x2="920" y2="208" stroke="#ffffff" stroke-width="3"/>
+<ellipse cx="1060" cy="367" rx="70" ry="52" fill="none" stroke="#2dbeff" stroke-opacity=".35" stroke-width="2"/>
+<polygon points="1015,378 1105,378 1088,398 1032,398" fill="#2dbeff"/>
+<rect x="1052" y="332" width="22" height="44" fill="#ebf5ff"/>
+<line x1="1060" y1="332" x2="1060" y2="308" stroke="#ffffff" stroke-width="3"/>
+<ellipse cx="1150" cy="207" rx="70" ry="52" fill="none" stroke="#2dbeff" stroke-opacity=".35" stroke-width="2"/>
+<polygon points="1105,218 1195,218 1178,238 1122,238" fill="#2dbeff"/>
+<rect x="1142" y="172" width="22" height="44" fill="#ebf5ff"/>
+<line x1="1150" y1="172" x2="1150" y2="148" stroke="#ffffff" stroke-width="3"/>
+<rect x="70" y="84" width="260" height="44" rx="22" fill="#2dbeff"/>
+<text x="200" y="107" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="1" fill="#0a0e1a" text-anchor="middle" dominant-baseline="central">USMANJ-GRAPHICS</text>
+<text x="70" y="248" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#ffffff">HELM</text>
+<text x="70" y="330" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#c8d6eb">Real-time maritime fleet command</text>
+<text x="70" y="376" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#c8d6eb">simulator</text>
+<line x1="70" y1="428" x2="300" y2="428" stroke="#2dbeff" stroke-width="5"/>
+<text x="70" y="552" font-family="Consolas, 'Courier New', monospace" font-size="25" fill="#2dbeff">TypeScript · React · Socket.IO · PostGIS</text>
+<text x="70" y="592" font-family="Consolas, 'Courier New', monospace" font-size="21" fill="#8c9bb4">github.com/UsmanJ-Graphics/HELM</text>
+</svg>

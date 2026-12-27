@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Fleet command map demo preview">
+<title>Fleet command map — demo preview (animated illustration, not a screen capture)</title>
+<style>@keyframes ring{0%{opacity:.8;r:14}100%{opacity:0;r:46}}.ring{fill:none;stroke:#2dbeff;stroke-width:2;animation:ring 2.4s ease-out infinite}</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0a0e1a"/><stop offset="1" stop-color="#121a30"/>
+</linearGradient>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+<path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+</pattern>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#2dbeff" stop-opacity=".32"/><stop offset="1" stop-color="#2dbeff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#grid)"/>
+<circle cx="530" cy="80" r="360" fill="url(#glow)"/>
+<circle cx="530" cy="80" r="230" fill="none" stroke="#2dbeff" stroke-opacity=".35" stroke-width="2"/>
+<text x="320" y="36" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Fleet command map — demo preview</text><polygon points="0,55 250,55 340,150 640,95 640,0 0,0" fill="#182c46"/><polygon points="0,360 0,305 300,240 640,305 640,360" fill="#182c46"/><path d="M-30 210 C 160 150, 330 235, 670 140" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 7"/><g><circle class="ring" style="animation-delay:0.0s" r="14"/><polygon points="-26,8 26,8 15,20 -15,20" fill="#2dbeff"/><rect x="-5" y="-16" width="13" height="22" fill="#f0f8ff"/><animateMotion dur="9.0s" repeatCount="indefinite" path="M-30 210 C 160 150, 330 235, 670 140"/></g><path d="M-30 150 C 200 220, 420 120, 670 205" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 7"/><g><circle class="ring" style="animation-delay:0.8s" r="14"/><polygon points="-26,8 26,8 15,20 -15,20" fill="#2dbeff"/><rect x="-5" y="-16" width="13" height="22" fill="#f0f8ff"/><animateMotion dur="11.5s" repeatCount="indefinite" path="M-30 150 C 200 220, 420 120, 670 205"/></g><path d="M-30 255 C 220 190, 430 265, 670 185" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 7"/><g><circle class="ring" style="animation-delay:1.6s" r="14"/><polygon points="-26,8 26,8 15,20 -15,20" fill="#2dbeff"/><rect x="-5" y="-16" width="13" height="22" fill="#f0f8ff"/><animateMotion dur="14.0s" repeatCount="indefinite" path="M-30 255 C 220 190, 430 265, 670 185"/></g></svg>
