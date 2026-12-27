@@ -1,65 +1,70 @@
+<p align="center"><img src="assets/banner.svg" alt="HELM — Maritime Crisis Operations" width="100%"></p>
+
 # HELM — Maritime Crisis Operations
 
-HELM is a real-time fleet command simulator for the Code Rush Strait of Hormuz scenario. It loads the supplied 15-vessel fleet, gives Command and ship-scoped Captain views, and streams simulated vessel state over Socket.IO.
+**A real-time fleet command simulator for a Strait of Hormuz crisis scenario — 15 vessels, Command and Captain views, live over Socket.IO.**
 
-## Run with Docker
+![TypeScript](https://img.shields.io/badge/TypeScript-informational?style=flat-square) ![React](https://img.shields.io/badge/React-informational?style=flat-square) ![Vite](https://img.shields.io/badge/Vite-informational?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-informational?style=flat-square) ![Express](https://img.shields.io/badge/Express-informational?style=flat-square) ![Socket.IO](https://img.shields.io/badge/Socket.IO-informational?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-informational?style=flat-square) ![PostGIS](https://img.shields.io/badge/PostGIS-informational?style=flat-square) ![Leaflet](https://img.shields.io/badge/Leaflet-informational?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-informational?style=flat-square)
+
+## Overview
+
+HELM loads a supplied 15-vessel fleet and simulates it authoritatively on the server, streaming vessel state to every connected client. A **Command** view sees the whole fleet and can draw restricted zones; **Captain** sessions are scoped to a single ship, its alerts and its history. It was built for the Code Rush Strait of Hormuz scenario, including the supplied navigable-water polygon, ten ports, and all 15 named vessels.
+
+## Features
+
+- **Authoritative simulation** ticking at 1 Hz by default, broadcast over Socket.IO, with browser-side interpolation between updates.
+- **Role-scoped views** — Command sees everything; Captains receive only their assigned ship and can respond only for that ship. Optional per-ship and Command access codes are enforced server-side.
+- **Restricted zones** — draw, edit and delete geofences; alerts fire each tick, including zones drawn around a ship already inside.
+- **Proximity warnings** below 2 km, resolving above 2.25 km.
+- **Weather & fuel modelling** — adverse wind applies a 30% fuel penalty; Open-Meteo forecasts are batched per fleet/destination with a deterministic offline fallback.
+- **Routing** checked against the navigable-water polygon and active restricted zones, terminating at the nearest navigable approach point to a port.
+- **AI distress handling** — Captain distress text is sent to OpenAI when `AI_API_KEY` is configured and validated against a structured schema, with a deterministic fallback otherwise; alerts show whether AI or fallback produced the result.
+- **Map UI** — Leaflet map with ship list, selection focus, hover telemetry and live coordinates.
+
+## Demo preview
+
+![Demo preview](assets/demo.svg)
+
+*Animated preview illustrating the project's visuals (not a screen capture). Replace with a real capture when available.*
+
+## Tech stack
+
+- TypeScript
+- React
+- Vite
+- Node.js
+- Express
+- Socket.IO
+- PostgreSQL
+- PostGIS
+- Leaflet
+- Docker
+
+## Build & run
+
+With Docker (frontend, backend and PostgreSQL/PostGIS together):
 
 ```bash
+cp .env.example .env   # optional: override defaults
 docker compose up --build
+# open http://localhost:5173
 ```
 
-Open <http://localhost:5173>. The frontend, Node backend, and PostgreSQL/PostGIS database start together. Copy `.env.example` to `.env` to override defaults.
+Locally, the backend needs PostgreSQL with PostGIS and a database named `helm`; then run `npm run dev` in `backend/` (with `DATABASE_URL` set) and in `frontend/`. See the assumptions section in the original notes for fleet-data conventions (coordinates, knots vs km/h, fuel tonnage).
 
-## Run locally
+## Project structure
 
-The backend requires PostgreSQL with PostGIS enabled. Create a database named `helm`, install PostGIS for that PostgreSQL version, then use two terminals:
-
-```powershell
-# Terminal 1 — backend
-cd backend
-$env:DATABASE_URL = "postgresql://postgres:YOUR_PASSWORD@localhost:5432/helm"
-npm run dev
+```text
+frontend/   React + Vite + Leaflet client
+backend/    Express + Socket.IO simulation server (TypeScript)
+server/     supplied fleet data (fleet.json)
+docker-compose.yml   full-stack local run
 ```
 
-```powershell
-# Terminal 2 — frontend
-cd frontend
-npm run dev
-```
+## Status
 
-Open <http://localhost:5173>. Replace `YOUR_PASSWORD` with the password for your local PostgreSQL user.
+Working simulator built for the Code Rush scenario. The supplied water polygon is a simplified operational boundary, not a detailed coastline chart, so routing cannot guarantee clearance from every real-world shoreline feature.
 
-## Supplied fleet data and assumptions
+---
 
-`server/fleet.json` preserves the original Code Rush fleet file: scenario metadata, its bounding box and navigable-water polygon, ten ports, and all 15 named vessels. `backend/src/fleet.ts` adapts it to the simulation model:
-
-- The supplied coordinates are `[lat, lng]`; routing geometry is converted to GeoJSON `[lng, lat]`. The source water ring pinches shut at the Strait of Hormuz, so routing adds a narrow connector polygon (56.30–56.65°E, 26.30–26.48°N) between its Gulf and Gulf of Oman sections. This repairs the simplified operational boundary; it is not a restricted zone.
-- Source speeds are knots; the simulator uses km/h internally and the UI displays knots.
-- Source fuel is in tons. The assignment does not provide tank capacities, so the demo assumes a 10,000-ton full tank for percentage and range estimates.
-- Port destinations are resolved by ID. Routes terminate at the nearest navigable-water approach point instead of plotting the vessel onto an inland port coordinate.
-
-The provided water polygon is a simplified operational boundary, not a detailed coastline chart. Route segments are checked against that polygon and active restricted zones, but the simulator cannot guarantee a ship stays clear of every real-world shoreline feature outside the supplied geometry.
-
-## Behavior
-
-- Exactly 15 source vessels are loaded. The authoritative simulation ticks at 1 Hz by default and broadcasts state to all connected clients.
-- Movement is interpolated in the browser between server updates. Ship list and map selection focus the map on the chosen vessel; hovering shows vessel telemetry and live coordinates.
-- Command can draw restricted zones and select an existing zone to edit or delete it. Captain sessions receive only their assigned ship, its alerts and history, and can respond only for that ship. Optional per-ship access codes and a Command access code are enforced server-side when configured.
-- Geofence alerts are checked each tick, and drawing a zone around a ship already inside it produces an immediate alert. Alerts remain active until acknowledged; acknowledgements leave the active-alert list.
-- Proximity warnings activate below 2 km and resolve above 2.25 km.
-- Adverse wind applies a 30% fuel penalty. Open-Meteo forecasts are fetched in a batched request for fleet and destination locations; a marked deterministic fallback is used offline. Route cost and fuel reachability estimates use the current spatial samples.
-- Captain distress text is sent to OpenAI when `AI_API_KEY` is configured and validated against a structured schema. Distress alerts display extracted issue, injuries, damage, and whether OpenAI or the deterministic fallback produced the result. If no key is configured or the request fails, the fallback reason is recorded in alert metadata.
-- PostgreSQL/PostGIS persists zones, routes, directives, alerts, weather samples, events, and 30-second ship snapshots. The playback slider groups those snapshots into times for the last-hour timeline.
-- The map offers 2D and perspective-tilt modes. The 3D option is a tilted view of the 2D basemap, not a globe or terrain rendering.
-
-## Environment
-
-See `.env.example` for `DATABASE_URL`, `OPEN_METEO_BASE_URL`, `AI_API_KEY`, `AI_MODEL`, `SIMULATION_TICK_MS`, `PORT`, `CLIENT_URL`, and optional `COMMAND_ACCESS_CODE` / `CAPTAIN_ACCESS_CODES`. Captain codes map ship IDs to codes, such as `MV-1=code1,MV-2=code2`; when configured, each Captain is limited to the ship whose code they provide. With no access codes configured, role switching stays open for local demo use. AI is optional; its key is used only by the backend. To use Groq instead of OpenAI, set `AI_BASE_URL=https://api.groq.com/openai/v1`, `AI_MODEL=openai/gpt-oss-20b`, and `AI_API_KEY` to your Groq key. A local `backend/.env` file is ignored by Git; never put provider keys in frontend code.
-
-## Tests
-
-```bash
-cd backend
-npm test -- --cache=false
-npx tsc --noEmit
-```
+Built by [Usman Javed](https://github.com/UsmanJ-Graphics) · Graphics programmer & systems developer
